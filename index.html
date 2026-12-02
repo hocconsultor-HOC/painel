@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f2a47">
+<title>Painel HC</title>
+<style>
+/* VOICE: sóbrio, de escritório financeiro. IDEA: a porta do cofre antes do painel. PICTURE: o selo HC sobre o azul do painel.
+   COLOUR: azul-marinho do painel, dourado de destaque, branco. TYPE: a mesma do painel (Segoe UI / system). LAYOUT: um cartão no centro. */
+html,body{margin:0;padding:0}
+.dash-select{appearance:none;-webkit-appearance:none;padding:8px 30px 8px 12px;font:inherit;background-image:linear-gradient(45deg,transparent 50%,#667 50%),linear-gradient(135deg,#667 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#entrada{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;box-sizing:border-box;background:radial-gradient(120% 90% at 15% 0%,#1b3a5e 0%,#0f2a47 55%,#0b2039 100%);font:15px/1.5 "Segoe UI","Inter",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#0f2240}
+#entrada *{box-sizing:border-box}
+.cx{width:100%;max-width:390px;background:#fff;border-radius:18px;padding:30px 26px 24px;box-shadow:0 24px 60px rgba(4,14,28,.45)}
+.selo{width:54px;height:54px;border-radius:14px;background:#0f2a47;color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;letter-spacing:.02em;border:2px solid #f4cf4f}
+h1{margin:16px 0 2px;font-size:24px;line-height:1.15;color:#0f2240}
+.sub{margin:0 0 20px;color:#6a7a8f;font-size:14px}
+label.c{display:block;font-size:13px;font-weight:700;color:#34445a;margin-bottom:6px}
+.in{width:100%;height:48px;border:1px solid #cfd8e3;border-radius:11px;padding:0 14px;font:inherit;font-size:16px;color:#0f2240;background:#f9fbfd}
+.in:focus{outline:2px solid #1d4f91;outline-offset:1px;background:#fff}
+.lem{display:flex;gap:9px;align-items:flex-start;margin:14px 0 18px;font-size:13.5px;color:#34445a;cursor:pointer}
+.lem input{width:18px;height:18px;margin:1px 0 0;accent-color:#0f2a47;flex:none}
+.bt{width:100%;height:48px;border:0;border-radius:11px;background:#0f2a47;color:#fff;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
+.bt:hover{background:#1b3a5e}.bt:focus-visible{outline:2px solid #f4cf4f;outline-offset:2px}.bt[disabled]{opacity:.7;cursor:progress}
+.msg{min-height:22px;margin:12px 0 0;font-size:13.5px;color:#34445a}
+.msg.erro{color:#b91c1c;font-weight:600}
+.barra{height:6px;border-radius:99px;background:#e9eef5;overflow:hidden;margin-top:10px;display:none}
+.barra i{display:block;height:100%;width:0;background:#f4cf4f;transition:width .2s}
+.nota{margin:18px 0 0;padding-top:14px;border-top:1px solid #edf1f6;font-size:12.5px;color:#6a7a8f}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div id="entrada">
+  <form class="cx" id="form" autocomplete="on">
+    <div class="selo" aria-hidden="true">HC</div>
+    <h1>Painel de clientes</h1>
+    <p class="sub">Henrique Costa · Consultoria Financeira</p>
+    <input type="text" name="username" value="painel-hc" autocomplete="username" hidden>
+    <label class="c" for="senha">Senha</label>
+    <input class="in" type="password" id="senha" name="password" autocomplete="current-password" required>
+    <label class="lem"><input type="checkbox" id="lembrar"> <span>Manter aberto neste aparelho (não pede a senha de novo até você sair)</span></label>
+    <button class="bt" id="entrar" type="submit">Entrar</button>
+    <div class="barra" id="barra"><i></i></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="nota">Só visualização. Os dados ficam cifrados e só abrem com a senha, neste aparelho.</p>
+  </form>
+</div>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const msg = (t, erro) => { $('msg').textContent = t; $('msg').className = 'msg' + (erro ? ' erro' : ''); };
+  const ub64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const BASE = 'hc-painel-site', LOJA = 'k';
+  const idb = (modo, fn) => new Promise((ok, falha) => {
+    let r; try { r = indexedDB.open(BASE, 1); } catch (e) { falha(e); return; }
+    r.onupgradeneeded = () => r.result.createObjectStore(LOJA);
+    r.onerror = () => falha(r.error);
+    r.onsuccess = () => { const tx = r.result.transaction(LOJA, modo); const q = fn(tx.objectStore(LOJA)); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => falha(tx.error); };
+  });
+  const guardar = (k) => idb('readwrite', (s) => s.put(k, 'priv')).catch(() => {});
+  const lembrada = () => idb('readonly', (s) => s.get('priv')).catch(() => null);
+  const esquecer = () => idb('readwrite', (s) => s.delete('priv')).catch(() => {});
+
+  async function chavePrivada(senha) {
+    const c = await (await fetch('chave.json', { cache: 'no-store' })).json();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+    const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: ub64(c.sal), iterations: c.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let der;
+    try { der = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(c.iv) }, kek, ub64(c.ct)); }
+    catch (e) { throw Object.assign(new Error('senha'), { senha: true }); }
+    return crypto.subtle.importKey('pkcs8', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
+  }
+  async function abrir(priv, env) {
+    const k = await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, priv, ub64(env.k));
+    const ak = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
+    const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(env.iv) }, ak, ub64(env.ct));
+    const txt = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return JSON.parse(txt);
+  }
+  const carregar = (src) => new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => falha(new Error('não carregou ' + src)); document.head.appendChild(s); });
+  const dataBR = (iso) => { try { return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } };
+
+  async function montar(priv) {
+    const ind = await (await fetch('dados/indice.json', { cache: 'no-store' })).json();
+    const nomes = Object.keys(ind.arquivos);
+    let feitos = 0; $('barra').style.display = 'block';
+    const passo = () => { feitos++; $('barra').firstElementChild.style.width = Math.round(feitos / nomes.length * 100) + '%'; msg('Abrindo os dados… ' + feitos + ' de ' + nomes.length); };
+    const abertos = await Promise.all(nomes.map(async (n) => {
+      const r = await fetch('dados/' + n + '.bin?v=' + encodeURIComponent(ind.arquivos[n].atualizado), { cache: 'no-cache' });
+      if (!r.ok) throw new Error('arquivo ' + n + ' indisponível');
+      const o = await abrir(priv, await r.json()); passo(); return [n, o];
+    }));
+    const A = Object.fromEntries(abertos);
+    const DS = {};
+    nomes.filter((n) => n.startsWith('ds-')).forEach((n) => { DS[n.slice(3)] = A[n].rows; });
+    const docs = A.docs || { trocas_marcadas: [], docs: {} };
+    DS.trocas_marcadas = docs.trocas_marcadas || [];
+    window.__HC_DS = DS; window.__HC_DOCS = docs.docs || {};
+    const cod = A.codigo;
+    msg('Montando o painel…');
+    const st = document.createElement('style'); st.textContent = cod.css; document.head.appendChild(st);
+    document.title = 'Painel HC · Visão geral';
+    const raiz = document.createElement('div'); raiz.id = 'dash-root'; raiz.innerHTML = cod.corpo;
+    await carregar('vendor/d3.min.js');
+    $('entrada').remove(); document.body.appendChild(raiz);
+    for (const js of cod.scripts) { const s = document.createElement('script'); s.textContent = js; document.body.appendChild(s); }
+    if (window.__hcRodar) { window.__hcRodar(); setTimeout(window.__hcRodar, 60); }
+    const fx = document.createElement('div'); fx.className = 'hc-site-faixa'; fx.setAttribute('role', 'note');
+    const t = document.createElement('span'); t.append('Somente visualização', document.createElement('span'));
+    t.lastChild.className = 'x'; t.lastChild.append(' · dados de ', Object.assign(document.createElement('b'), { textContent: dataBR(ind.gerado_em) }));
+    const sair = document.createElement('button'); sair.type = 'button'; sair.textContent = 'Sair';
+    sair.addEventListener('click', async () => { await esquecer(); location.reload(); });
+    fx.append(t, sair); document.body.appendChild(fx);
+  }
+
+  async function entrar(senha) {
+    $('entrar').disabled = true; msg('Conferindo a senha…');
+    try {
+      if (!(window.crypto && crypto.subtle && window.DecompressionStream && window.indexedDB !== undefined)) { msg('Este navegador é antigo para abrir o painel com segurança. Atualize o navegador (Chrome, Safari, Edge ou Firefox) e tente de novo.', true); $('entrar').disabled = false; return; }
+      const priv = await chavePrivada(senha);
+      if ($('lembrar').checked) await guardar(priv);
+      await montar(priv);
+    } catch (e) {
+      $('entrar').disabled = false; $('barra').style.display = 'none';
+      if (e && e.senha) { msg('Senha incorreta. Confira e tente de novo.', true); $('senha').select(); }
+      else msg('Não foi possível abrir o painel: ' + (e && e.message ? e.message : e) + '. Confira a internet e tente de novo.', true);
+    }
+  }
+  $('form').addEventListener('submit', (ev) => { ev.preventDefault(); const s = $('senha').value; if (s) entrar(s); });
+  (async () => {
+    const k = await lembrada();
+    if (k) {
+      $('entrar').disabled = true; msg('Abrindo o painel guardado neste aparelho…');
+      try { await montar(k); }
+      catch (e) { await esquecer(); $('entrar').disabled = false; $('barra').style.display = 'none'; msg('Entre com a senha de novo.', true); }
+    } else $('senha').focus();
+  })();
+}
+</script>
+</body>
+</html>

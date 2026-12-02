@@ -1,0 +1,24 @@
+/* ===== site só de visualização: nada aqui grava no painel ===== */
+.hc-leitura #foto-perfil, .hc-leitura #foto-input { pointer-events: none; }
+.hc-leitura #irpf-salvar, .hc-leitura #nao-salvo { display: none !important; }
+.hc-leitura .hc-irpf-form .hc-input { background: var(--hc-soft); pointer-events: none; }
+/* passos da troca: mostram as datas, sem registrar */
+.hc-leitura .hc-step { pointer-events: none; cursor: default; }
+.hc-leitura .hc-step.next em { font-size: 0; }
+.hc-leitura .hc-step.next em::after { content: 'Pendente'; font-size: 12px; }
+.hc-leitura .hc-stepline .hc-linkbtn { display: none; }
+/* abordagem: mostra a escolha atual, sem trocar */
+.hc-leitura .hc-ab-sel { pointer-events: none; -webkit-appearance: none; appearance: none; background: transparent !important; border-color: transparent !important; padding-left: 0; color: var(--hc-text); }
+/* IRPF: marcação de envio e extrato ficam no painel do Claude */
+.hc-leitura .hc-irpf-env { pointer-events: none; }
+.hc-leitura .hc-irpf-env:not(.on) { font-size: 0; }
+.hc-leitura .hc-irpf-env:not(.on)::after { content: 'Não enviado'; font-size: 12px; }
+.hc-leitura [data-draw="tb-irpf"] .hc-btn-primary { display: none; }
+
+/* faixa discreta: somente visualização */
+.hc-site-faixa { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 12px; border-radius: 999px; background: rgba(15, 42, 71, .94); color: #dbe6f3; font: 600 12px/1.2 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; box-shadow: 0 6px 20px rgba(15, 34, 64, .25); }
+.hc-site-faixa b { color: #fff; font-weight: 700; }
+.hc-site-faixa button { border: 0; border-radius: 999px; padding: 6px 11px; background: var(--hc-gold, #f4cf4f); color: #0f2a47; font: inherit; font-weight: 800; cursor: pointer; }
+.hc-site-faixa button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) { .hc-site-faixa { left: 10px; right: 10px; bottom: 10px; justify-content: space-between; } .hc-site-faixa .x { display: none; } body { padding-bottom: 56px; } }
+@media print { .hc-site-faixa { display: none; } }

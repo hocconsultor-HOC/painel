@@ -1,0 +1,89 @@
+{
+ "arquivos": {
+  "codigo": {
+   "atualizado": "2026-12-02T14:46:19Z",
+   "origem": "painel"
+  },
+  "docs": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "docs.json"
+  },
+  "ds-agenda": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "agenda.json"
+  },
+  "ds-clientes": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "clientes.json"
+  },
+  "ds-com_anos": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_anos.json"
+  },
+  "ds-com_aumentos": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_aumentos.json"
+  },
+  "ds-com_clientes": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_clientes.json"
+  },
+  "ds-com_meses": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_meses.json"
+  },
+  "ds-com_pagamentos": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_pagamentos.json"
+  },
+  "ds-com_parcelas": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_parcelas.json"
+  },
+  "ds-com_plano": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_plano.json"
+  },
+  "ds-com_unicos": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "comissoes_unicos.json"
+  },
+  "ds-fundos": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "fundos.json"
+  },
+  "ds-fundos_detalhe": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "fundos_detalhe.json"
+  },
+  "ds-historico": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "historico.json"
+  },
+  "ds-irpf": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "irpf.json"
+  },
+  "ds-modelos": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "modelos.json"
+  },
+  "ds-projecao": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "projecao.json"
+  },
+  "ds-ptax": {
+   "atualizado": "2026-12-02T14:44:37Z",
+   "origem": "ptax.json"
+  },
+  "ds-situacoes": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "situacoes.json"
+  },
+  "ds-snapshots": {
+   "atualizado": "2026-12-02T14:44:38Z",
+   "origem": "snapshots.json"
+  }
+ },
+ "gerado_em": "2026-12-02T14:46:19Z"
+}
