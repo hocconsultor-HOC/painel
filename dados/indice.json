@@ -1,89 +1,109 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-02T14:46:19Z",
+   "atualizado": "2026-12-02T14:47:53Z",
    "origem": "painel"
   },
   "docs": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "2026-12-01T19:30:45.08482Z",
    "origem": "docs.json"
   },
   "ds-agenda": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/3fe030da91756d4e6e3154121ef109c3",
    "origem": "agenda.json"
   },
   "ds-clientes": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/821a21d8dd07a14456bab6d5e8b9cbce",
    "origem": "clientes.json"
   },
   "ds-com_anos": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/1b591b61f355a1261dd545e219f830a4",
    "origem": "comissoes_anos.json"
   },
   "ds-com_aumentos": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/0994152904896e646222572b8f8c3cd9",
    "origem": "comissoes_aumentos.json"
   },
   "ds-com_clientes": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/917e7fb59f6f341fac0108726f79af7f",
    "origem": "comissoes_clientes.json"
   },
   "ds-com_meses": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/641ea20d130419178cadc8ea15f360e5",
    "origem": "comissoes_meses.json"
   },
   "ds-com_pagamentos": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/aecf25036fad19e3db73b93121f7c267",
    "origem": "comissoes_pagamentos.json"
   },
   "ds-com_parcelas": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/39a5f71273d0fcad32a25dfec4c9d514",
    "origem": "comissoes_parcelas.json"
   },
   "ds-com_plano": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/0339e9641349b95cb8155d1ea72e22bf",
    "origem": "comissoes_plano.json"
   },
   "ds-com_unicos": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/fd5b2a1fb0b10ed19d2698a05bc52cae",
    "origem": "comissoes_unicos.json"
   },
   "ds-fundos": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/2f9338fec1bd342cd885e6cbe95e54d8",
    "origem": "fundos.json"
   },
   "ds-fundos_detalhe": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/49f16a495d7398061afffef8c3239763",
    "origem": "fundos_detalhe.json"
   },
   "ds-historico": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/f47140d06650ce43a28b0cc3c020d90a",
    "origem": "historico.json"
   },
   "ds-irpf": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/bb7112d3576802bfb78c5e6ce2488e73",
    "origem": "irpf.json"
   },
   "ds-modelos": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/5bf784ece93b787d779d12cb8fb94b34",
    "origem": "modelos.json"
   },
   "ds-projecao": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/02db60bcad4830cbdd40f1c91f9e931d",
    "origem": "projecao.json"
   },
   "ds-ptax": {
    "atualizado": "2026-12-02T14:44:37Z",
+   "fonte": "/_blob/c251f544676bbabf0e24fb9fa425a6f9",
    "origem": "ptax.json"
   },
   "ds-situacoes": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/654d80867e192c09a2f9178e8d330e55",
    "origem": "situacoes.json"
   },
   "ds-snapshots": {
    "atualizado": "2026-12-02T14:44:38Z",
+   "fonte": "/_blob/c52a6fa63867a2323d749a1e4194ecad",
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-02T14:46:19Z"
+ "gerado_em": "2026-12-02T14:47:53Z"
 }

@@ -8,8 +8,10 @@ Como funciona
   Só quem sabe a senha abre os dados; para atualizar o site basta a chave pública (nenhum segredo fica aqui).
 
 Comandos
-  python3 ferramentas/site.py dado <id> <arquivo.json>      cifra um conjunto de dados (usa "rows" se existir)
-  python3 ferramentas/site.py docs <arquivo.json>           cifra as marcações do painel (trocas, abordagem, IRPF)
+  python3 ferramentas/site.py dado <id> <arquivo.json> [fonte]   cifra um conjunto de dados (usa "rows" se existir);
+                                                                fonte = source.url do datasets/<id> no painel
+  python3 ferramentas/site.py docs <arquivo.json> [fonte]        cifra as marcações do painel (trocas, abordagem, IRPF);
+                                                                fonte = updatedAt mais recente das marcações
   python3 ferramentas/site.py codigo <pasta_do_painel>      cifra a página e os scripts do painel
   python3 ferramentas/site.py conferir                      lista o que está publicado (sem abrir os dados)
 Uso único (já feito): chaves, abrir.
@@ -50,31 +52,32 @@ def gravar(nome, env):
         json.dump(env, f, separators=(',', ':'))
 
 
-def indice(nome, origem):
+def indice(nome, origem, fonte=None):
     p = os.path.join(DADOS, 'indice.json')
     ind = json.load(open(p)) if os.path.exists(p) else {'arquivos': {}}
     ind['arquivos'][nome] = {'atualizado': agora(), 'origem': origem}
+    if fonte: ind['arquivos'][nome]['fonte'] = fonte
     ind['gerado_em'] = agora()
     with open(p, 'w') as f:
         json.dump(ind, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
-def cmd_dado(ident, arq):
+def cmd_dado(ident, arq, fonte=None):
     d = json.load(open(arq, encoding='utf-8'))
     linhas = d['rows'] if isinstance(d, dict) and 'rows' in d else d
     if not isinstance(linhas, list):
         sys.exit('o arquivo não tem uma lista de linhas')
     gravar('ds-' + ident, cifrar({'id': ident, 'rows': linhas, 'gerado_em': agora()}))
-    indice('ds-' + ident, os.path.basename(arq))
+    indice('ds-' + ident, os.path.basename(arq), fonte)
     print('ok', ident, len(linhas), 'linhas')
 
 
-def cmd_docs(arq):
+def cmd_docs(arq, fonte=None):
     d = json.load(open(arq, encoding='utf-8'))
     if 'trocas_marcadas' not in d or 'docs' not in d:
         sys.exit('esperado {"trocas_marcadas": [...], "docs": {...}}')
     gravar('docs', cifrar(dict(d, gerado_em=agora())))
-    indice('docs', os.path.basename(arq))
+    indice('docs', os.path.basename(arq), fonte)
     print('ok docs', len(d['trocas_marcadas']), 'marcações,', len(d['docs']), 'documentos')
 
 
@@ -98,7 +101,7 @@ def cmd_conferir():
     ind = json.load(open(os.path.join(DADOS, 'indice.json')))
     for k, v in sorted(ind['arquivos'].items()):
         tam = os.path.getsize(os.path.join(DADOS, k + '.bin'))
-        print(f"{k:22s} {v['atualizado']}  {tam:>8d} bytes  ({v['origem']})")
+        print(f"{k:22s} {v['atualizado']}  {tam:>8d} bytes  ({v['origem']})  fonte {v.get('fonte', '-')}")
 
 
 # ---------- uso único / conferência local (pedem a senha; nada é salvo) ----------
@@ -141,7 +144,7 @@ def cmd_abrir():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    cmds = {'dado': (cmd_dado, 2), 'docs': (cmd_docs, 1), 'codigo': (cmd_codigo, 1), 'conferir': (cmd_conferir, 0), 'chaves': (cmd_chaves, 0), 'abrir': (cmd_abrir, 0)}
-    if not a or a[0] not in cmds or len(a) - 1 != cmds[a[0]][1]:
+    cmds = {'dado': (cmd_dado, 2, 3), 'docs': (cmd_docs, 1, 2), 'codigo': (cmd_codigo, 1, 1), 'conferir': (cmd_conferir, 0, 0), 'chaves': (cmd_chaves, 0, 0), 'abrir': (cmd_abrir, 0, 0)}
+    if not a or a[0] not in cmds or not (cmds[a[0]][1] <= len(a) - 1 <= cmds[a[0]][2]):
         sys.exit(__doc__)
     cmds[a[0]][0](*a[1:])
