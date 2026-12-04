@@ -1,7 +1,7 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-02T14:47:53Z",
+   "atualizado": "2026-12-04T16:44:27Z",
    "origem": "painel"
   },
   "docs": {
@@ -20,48 +20,48 @@
    "origem": "clientes.json"
   },
   "ds-com_anos": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/1b591b61f355a1261dd545e219f830a4",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/b70a91927faed365a611876bc07813de",
    "origem": "comissoes_anos.json"
   },
   "ds-com_aumentos": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/0994152904896e646222572b8f8c3cd9",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/4bc2be7dc7de9251c9d5971ade00c876",
    "origem": "comissoes_aumentos.json"
   },
   "ds-com_clientes": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/917e7fb59f6f341fac0108726f79af7f",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/f3d0c3e6db8ba28232faf98a24cace49",
    "origem": "comissoes_clientes.json"
   },
   "ds-com_meses": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/641ea20d130419178cadc8ea15f360e5",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/17ee8382edb0c0dbd2dac44e277f88f7",
    "origem": "comissoes_meses.json"
   },
   "ds-com_pagamentos": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/aecf25036fad19e3db73b93121f7c267",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/15f94318398a255225cc5bd0368649c2",
    "origem": "comissoes_pagamentos.json"
   },
   "ds-com_parcelas": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/39a5f71273d0fcad32a25dfec4c9d514",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/197a0f725bdd061185cd2a5c07c8dc29",
    "origem": "comissoes_parcelas.json"
   },
   "ds-com_plano": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/0339e9641349b95cb8155d1ea72e22bf",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/e3b4231cb8c476c6eedd81b90da8af7b",
    "origem": "comissoes_plano.json"
   },
   "ds-com_unicos": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/fd5b2a1fb0b10ed19d2698a05bc52cae",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/fd83219588f5937f3f1c3ef6ec988a24",
    "origem": "comissoes_unicos.json"
   },
   "ds-fundos": {
-   "atualizado": "2026-12-02T14:44:37Z",
-   "fonte": "/_blob/2f9338fec1bd342cd885e6cbe95e54d8",
+   "atualizado": "2026-12-04T16:44:27Z",
+   "fonte": "/_blob/5dcce012361887c149d0041129789209",
    "origem": "fundos.json"
   },
   "ds-fundos_detalhe": {
@@ -105,5 +105,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-04T09:54:13Z"
+ "gerado_em": "2026-12-04T16:44:27Z"
 }
