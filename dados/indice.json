@@ -1,7 +1,7 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-07T14:01:14Z",
+   "atualizado": "2026-12-07T14:31:51Z",
    "origem": "painel"
   },
   "docs": {
@@ -10,9 +10,9 @@
    "origem": "marcacoes.json"
   },
   "ds-agenda": {
-   "atualizado": "2026-12-07T09:54:28Z",
-   "fonte": "/_blob/c093885e8c0a122f5bce03374c08f3ba",
-   "origem": "agenda.json"
+   "atualizado": "2026-12-07T14:31:51Z",
+   "fonte": "/_blob/ecb1425903a12ab0c25bdae2b8b9a394",
+   "origem": "agenda_nova.json"
   },
   "ds-clientes": {
    "atualizado": "2026-12-02T14:44:37Z",
@@ -60,8 +60,8 @@
    "origem": "comissoes_unicos.json"
   },
   "ds-contribuicoes": {
-   "atualizado": "2026-12-07T14:01:14Z",
-   "fonte": "/_blob/cb0bf53dc0e12e5d8a5feac51c699597",
+   "atualizado": "2026-12-07T14:31:51Z",
+   "fonte": "/_blob/bb164f2ad5d9bca702f7b369441382b5",
    "origem": "contribuicoes.json"
   },
   "ds-fundos": {
@@ -110,5 +110,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-07T14:01:14Z"
+ "gerado_em": "2026-12-07T14:31:51Z"
 }
