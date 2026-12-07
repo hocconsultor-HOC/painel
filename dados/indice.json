@@ -10,8 +10,8 @@
    "origem": "marcacoes.json"
   },
   "ds-agenda": {
-   "atualizado": "2026-12-02T14:44:37Z",
-   "fonte": "/_blob/3fe030da91756d4e6e3154121ef109c3",
+   "atualizado": "2026-12-07T09:54:28Z",
+   "fonte": "/_blob/c093885e8c0a122f5bce03374c08f3ba",
    "origem": "agenda.json"
   },
   "ds-clientes": {
@@ -105,5 +105,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-04T16:44:27Z"
+ "gerado_em": "2026-12-07T09:54:28Z"
 }
