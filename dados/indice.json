@@ -100,9 +100,9 @@
    "origem": "ptax.json"
   },
   "ds-situacoes": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/654d80867e192c09a2f9178e8d330e55",
-   "origem": "situacoes.json"
+   "atualizado": "2026-12-15T14:19:03Z",
+   "fonte": "/_blob/448aee938c2279f60e7b857a443ef02a",
+   "origem": "situacoes_novo.json"
   },
   "ds-snapshots": {
    "atualizado": "2026-12-02T14:44:38Z",
@@ -110,5 +110,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-15T13:03:07Z"
+ "gerado_em": "2026-12-15T14:19:03Z"
 }
