@@ -1,7 +1,7 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-07T14:31:51Z",
+   "atualizado": "2026-12-15T20:03:06Z",
    "origem": "painel"
   },
   "docs": {
@@ -15,9 +15,9 @@
    "origem": "agenda_nova.json"
   },
   "ds-clientes": {
-   "atualizado": "2026-12-15T13:03:07Z",
-   "fonte": "/_blob/c6da31e3ed3ba38e5d85a0ac04e18652",
-   "origem": "clientes_novo.json"
+   "atualizado": "2026-12-15T20:03:06Z",
+   "fonte": "/_blob/46c86e3f742512002519866d19a5d47e",
+   "origem": "clientes.json"
   },
   "ds-com_anos": {
    "atualizado": "2026-12-15T13:03:07Z",
@@ -65,8 +65,8 @@
    "origem": "contribuicoes_novo.json"
   },
   "ds-fundos": {
-   "atualizado": "2026-12-15T13:03:07Z",
-   "fonte": "/_blob/aa3aa88b2215f6b49ad733b56198938d",
+   "atualizado": "2026-12-15T20:03:06Z",
+   "fonte": "/_blob/74e93b58d9ebafb22ff92a0c3d494fb6",
    "origem": "fundos_novo.json"
   },
   "ds-fundos_detalhe": {
@@ -75,13 +75,13 @@
    "origem": "fundos_detalhe.json"
   },
   "ds-historico": {
-   "atualizado": "2026-12-02T14:44:37Z",
-   "fonte": "/_blob/f47140d06650ce43a28b0cc3c020d90a",
+   "atualizado": "2026-12-15T20:03:06Z",
+   "fonte": "/_blob/d65d0c5a54a922d18ad0efbcd62563c8",
    "origem": "historico.json"
   },
   "ds-irpf": {
-   "atualizado": "2026-12-02T14:44:37Z",
-   "fonte": "/_blob/bb7112d3576802bfb78c5e6ce2488e73",
+   "atualizado": "2026-12-15T20:03:06Z",
+   "fonte": "/_blob/16e3e45fe0e168d0145e01eb33bade7c",
    "origem": "irpf.json"
   },
   "ds-modelos": {
@@ -95,8 +95,8 @@
    "origem": "projecao.json"
   },
   "ds-ptax": {
-   "atualizado": "2026-12-02T14:44:37Z",
-   "fonte": "/_blob/c251f544676bbabf0e24fb9fa425a6f9",
+   "atualizado": "2026-12-15T20:03:06Z",
+   "fonte": "/_blob/ca8cb29c14d33746fcf520aca2003206",
    "origem": "ptax.json"
   },
   "ds-situacoes": {
@@ -105,10 +105,10 @@
    "origem": "situacoes_novo.json"
   },
   "ds-snapshots": {
-   "atualizado": "2026-12-02T14:44:38Z",
-   "fonte": "/_blob/c52a6fa63867a2323d749a1e4194ecad",
+   "atualizado": "2026-12-15T20:03:06Z",
+   "fonte": "/_blob/9a2d1429c337a8cbd4aa8a89f7636157",
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-15T14:19:03Z"
+ "gerado_em": "2026-12-15T20:03:06Z"
 }

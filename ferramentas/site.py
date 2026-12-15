@@ -89,7 +89,9 @@ def cmd_codigo(pasta):
     pacote = {
         'corpo': corpo,
         'css': ler('styles.css') + '\n' + open(os.path.join(extra, 'leitura.css'), encoding='utf-8').read(),
-        'scripts': [ler('fmt.js'), open(os.path.join(extra, 'leitura.js'), encoding='utf-8').read(), ler('app.js'), ler('fundos.js'), ler('irpf.js')],
+        'scripts': [ler('fmt.js'), open(os.path.join(extra, 'leitura.js'), encoding='utf-8').read(), ler('app.js')]
+                   + ([ler('meta2.js')] if os.path.exists(os.path.join(pasta, 'meta2.js')) else [])   # Meta e objetivo: layout de 15/12/2026
+                   + [ler('fundos.js'), ler('irpf.js')],
         'gerado_em': agora(),
     }
     gravar('codigo', cifrar(pacote))
