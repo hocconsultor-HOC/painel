@@ -1,7 +1,7 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-15T20:03:06Z",
+   "atualizado": "2026-12-23T04:23:00Z",
    "origem": "painel"
   },
   "docs": {
@@ -65,13 +65,13 @@
    "origem": "contribuicoes_novo.json"
   },
   "ds-fundos": {
-   "atualizado": "2026-12-15T20:03:06Z",
-   "fonte": "/_blob/74e93b58d9ebafb22ff92a0c3d494fb6",
-   "origem": "fundos_novo.json"
+   "atualizado": "2026-12-23T04:23:00Z",
+   "fonte": "/_blob/87b9897598e83bc8a6f4caa752fccaab",
+   "origem": "fundos.json"
   },
   "ds-fundos_detalhe": {
-   "atualizado": "2026-12-02T14:44:37Z",
-   "fonte": "/_blob/49f16a495d7398061afffef8c3239763",
+   "atualizado": "2026-12-23T04:23:00Z",
+   "fonte": "/_blob/fb5a35ca6dc3885f9a67584184a4ecd9",
    "origem": "fundos_detalhe.json"
   },
   "ds-historico": {
@@ -110,5 +110,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-15T20:03:06Z"
+ "gerado_em": "2026-12-23T04:23:00Z"
 }
