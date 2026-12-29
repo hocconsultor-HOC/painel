@@ -1,7 +1,7 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-23T05:11:30Z",
+   "atualizado": "2026-12-29T16:04:36Z",
    "origem": "painel"
   },
   "docs": {
@@ -110,5 +110,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-23T05:11:30Z"
+ "gerado_em": "2026-12-29T16:04:36Z"
 }
