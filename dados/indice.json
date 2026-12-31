@@ -15,8 +15,8 @@
    "origem": "agenda.json"
   },
   "ds-clientes": {
-   "atualizado": "2026-12-31T14:01:06Z",
-   "fonte": "/_blob/1a19966f08c67b7751e4f806a5c391e5",
+   "atualizado": "2026-12-31T14:12:39Z",
+   "fonte": "/_blob/288ab5423cee12d4999165f19108496a",
    "origem": "clientes.json"
   },
   "ds-com_anos": {
@@ -75,8 +75,8 @@
    "origem": "fundos_detalhe.json"
   },
   "ds-historico": {
-   "atualizado": "2026-12-31T14:01:06Z",
-   "fonte": "/_blob/4e5e4cbbda6751a24f2bc608e37ab9fd",
+   "atualizado": "2026-12-31T14:12:39Z",
+   "fonte": "/_blob/bd8f51cfdc085d2da5de78ec65e295c1",
    "origem": "historico.json"
   },
   "ds-irpf": {
@@ -95,8 +95,8 @@
    "origem": "projecao.json"
   },
   "ds-ptax": {
-   "atualizado": "2026-12-31T14:01:06Z",
-   "fonte": "/_blob/3c9917163e3e739edea99b431164f39d",
+   "atualizado": "2026-12-31T14:12:39Z",
+   "fonte": "/_blob/c4c4001878547f822ac8ed338802afaf",
    "origem": "ptax.json"
   },
   "ds-situacoes": {
@@ -110,5 +110,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-31T14:01:07Z"
+ "gerado_em": "2026-12-31T14:12:39Z"
 }
