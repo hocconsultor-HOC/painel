@@ -1,7 +1,7 @@
 {
  "arquivos": {
   "codigo": {
-   "atualizado": "2026-12-29T17:53:40Z",
+   "atualizado": "2026-12-31T14:28:23Z",
    "origem": "painel"
   },
   "docs": {
@@ -70,8 +70,8 @@
    "origem": "fundos.json"
   },
   "ds-fundos_detalhe": {
-   "atualizado": "2026-12-23T04:23:00Z",
-   "fonte": "/_blob/fb5a35ca6dc3885f9a67584184a4ecd9",
+   "atualizado": "2026-12-31T14:28:23Z",
+   "fonte": "/_blob/95572705a99e84d621e0418a7bb3e640",
    "origem": "fundos_detalhe.json"
   },
   "ds-historico": {
@@ -110,5 +110,5 @@
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-31T14:12:39Z"
+ "gerado_em": "2026-12-31T14:28:23Z"
 }
