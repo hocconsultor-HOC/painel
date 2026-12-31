@@ -10,14 +10,14 @@
    "origem": "marcacoes.json"
   },
   "ds-agenda": {
-   "atualizado": "2026-12-29T17:38:18Z",
-   "fonte": "/_blob/df9ed03da2a5c092a9b4735e48c2ebe5",
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/3beb444a2334d73ed83adefa9679bc43",
    "origem": "agenda.json"
   },
   "ds-clientes": {
-   "atualizado": "2026-12-23T04:28:26Z",
-   "fonte": "/_blob/b8994a466f7ef22707f6ef3880bb5706",
-   "origem": "clientes_vivo.json"
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/1a19966f08c67b7751e4f806a5c391e5",
+   "origem": "clientes.json"
   },
   "ds-com_anos": {
    "atualizado": "2026-12-15T13:03:07Z",
@@ -60,13 +60,13 @@
    "origem": "comissoes_unicos.json"
   },
   "ds-contribuicoes": {
-   "atualizado": "2026-12-15T13:03:07Z",
-   "fonte": "/_blob/d234c08639f7aba5eeca249d1da2a539",
-   "origem": "contribuicoes_novo.json"
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/f257dd7bc6a5f3bab3d47ac45a8d4bda",
+   "origem": "contribuicoes.json"
   },
   "ds-fundos": {
-   "atualizado": "2026-12-23T04:23:00Z",
-   "fonte": "/_blob/87b9897598e83bc8a6f4caa752fccaab",
+   "atualizado": "2026-12-31T14:01:07Z",
+   "fonte": "/_blob/66325fbe97c0b4603d1737500d0d0b53",
    "origem": "fundos.json"
   },
   "ds-fundos_detalhe": {
@@ -75,8 +75,8 @@
    "origem": "fundos_detalhe.json"
   },
   "ds-historico": {
-   "atualizado": "2026-12-15T20:03:06Z",
-   "fonte": "/_blob/d65d0c5a54a922d18ad0efbcd62563c8",
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/4e5e4cbbda6751a24f2bc608e37ab9fd",
    "origem": "historico.json"
   },
   "ds-irpf": {
@@ -95,20 +95,20 @@
    "origem": "projecao.json"
   },
   "ds-ptax": {
-   "atualizado": "2026-12-15T20:03:06Z",
-   "fonte": "/_blob/ca8cb29c14d33746fcf520aca2003206",
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/3c9917163e3e739edea99b431164f39d",
    "origem": "ptax.json"
   },
   "ds-situacoes": {
-   "atualizado": "2026-12-15T14:19:03Z",
-   "fonte": "/_blob/448aee938c2279f60e7b857a443ef02a",
-   "origem": "situacoes_novo.json"
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/bc93fc6865e07cd5fcc4f4029e1a73bc",
+   "origem": "situacoes.json"
   },
   "ds-snapshots": {
-   "atualizado": "2026-12-15T20:03:06Z",
-   "fonte": "/_blob/9a2d1429c337a8cbd4aa8a89f7636157",
+   "atualizado": "2026-12-31T14:01:06Z",
+   "fonte": "/_blob/492c7a36b45946da9396f1a920f155a5",
    "origem": "snapshots.json"
   }
  },
- "gerado_em": "2026-12-29T17:53:40Z"
+ "gerado_em": "2026-12-31T14:01:07Z"
 }
